@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Connascent-Dev/connascent-seo-extension/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately by email, not in a public issue.
+  - name: Product page and privacy policy
+    url: https://products.connascent.com/browser-extensions/connascent-seo
+    about: Read about the extension and its privacy policy.

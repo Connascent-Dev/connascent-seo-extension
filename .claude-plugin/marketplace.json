@@ -1,0 +1,19 @@
+{
+  "name": "connascent",
+  "description": "Connascent plugins for Claude Code.",
+  "owner": {
+    "name": "Connascent",
+    "email": "hello@connascent.com",
+    "url": "https://connascent.com/"
+  },
+  "plugins": [
+    {
+      "name": "connascent-seo",
+      "source": "./",
+      "description": "Connects Claude Code to the Connascent SEO Chrome extension (MCP server via npx) and adds the SEO reference skills from seo-references/skills.",
+      "version": "1.4.0",
+      "category": "productivity",
+      "tags": ["seo", "mcp", "chrome-extension", "lighthouse", "schema"]
+    }
+  ]
+}

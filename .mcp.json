@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "connascent-seo": {
+      "command": "node",
+      "args": ["./mcp-server/server.js"]
+    }
+  }
+}

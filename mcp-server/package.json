@@ -1,0 +1,49 @@
+{
+  "name": "connascent-seo-mcp",
+  "version": "1.4.0",
+  "description": "MCP server for the Connascent SEO Chrome extension: lets Claude Code, Cursor, Windsurf and other MCP clients read the on-page SEO analysis of the pages you analyze in Chrome.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "connascent-seo-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "seo",
+    "chrome-extension",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "lighthouse",
+    "core-web-vitals",
+    "schema"
+  ],
+  "author": "Connascent <hello@connascent.com> (https://connascent.com/)",
+  "homepage": "https://github.com/Connascent-Dev/connascent-seo-extension/tree/main/mcp-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Connascent-Dev/connascent-seo-extension.git",
+    "directory": "mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/Connascent-Dev/connascent-seo-extension/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25 || ^4.0"
+  }
+}

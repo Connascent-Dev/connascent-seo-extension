@@ -1,0 +1,21 @@
+{
+  "name": "connascent-seo",
+  "version": "1.4.0",
+  "description": "Ask Claude about pages you analyze with the Connascent SEO Chrome extension. Starts the connascent-seo MCP server (npx -y connascent-seo-mcp, 127.0.0.1:27608) and adds the SEO skills in seo-references/skills.",
+  "author": {
+    "name": "Connascent",
+    "email": "hello@connascent.com",
+    "url": "https://connascent.com/"
+  },
+  "homepage": "https://github.com/Connascent-Dev/connascent-seo-extension",
+  "repository": "https://github.com/Connascent-Dev/connascent-seo-extension",
+  "license": "MIT",
+  "keywords": ["seo", "mcp", "chrome-extension", "lighthouse", "core-web-vitals", "schema"],
+  "skills": ["./seo-references/skills/"],
+  "mcpServers": {
+    "connascent-seo": {
+      "command": "npx",
+      "args": ["-y", "connascent-seo-mcp"]
+    }
+  }
+}

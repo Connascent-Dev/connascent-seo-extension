@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+.claude/
+.cursor/
+.windsurf/
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+*.zip
+
+# Logs
+*.log
+
+# Secrets and local environment
+.env*

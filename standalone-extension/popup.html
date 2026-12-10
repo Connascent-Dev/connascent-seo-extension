@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Connascent SEO</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>Connascent SEO</h1>
+        <div id="ai-status" class="ai-status">
+          <span class="ai-dot"></span>
+          <span id="ai-status-label" class="ai-label">AI offline</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="analyze-btn">Analyze Page</button>
+        <button type="button" id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+
+    <!-- Settings Panel -->
+    <dialog id="settings-panel" class="settings-panel" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" id="close-settings" class="icon-btn" title="Close" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="settings-content">
+        <div class="settings-notice">
+          <p>To enable features such as Hreflang analysis, PAA (People Also Asked), nofollow link highlighting, and status code display, Google requires additional permissions.</p>
+          <p class="notice-small">The Connascent SEO extension does not store or save your data in any way.</p>
+        </div>
+
+        <h3 class="section-title">Advanced Features</h3>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label" id="setting-hreflang-label">Hreflang Analysis</span>
+            <span class="setting-desc" id="setting-hreflang-desc">Analyze international targeting tags</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setting-hreflang" aria-labelledby="setting-hreflang-label" aria-describedby="setting-hreflang-desc">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label" id="setting-nofollow-label">Nofollow Highlighting</span>
+            <span class="setting-desc" id="setting-nofollow-desc">Highlight nofollow links on page</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setting-nofollow" aria-labelledby="setting-nofollow-label" aria-describedby="setting-nofollow-desc">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label" id="setting-statuscode-label">Status Code Display</span>
+            <span class="setting-desc" id="setting-statuscode-desc">Show HTTP status codes for links</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="setting-statuscode" aria-labelledby="setting-statuscode-label" aria-describedby="setting-statuscode-desc">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <label class="setting-label" for="setting-pagespeed-key">PageSpeed API Key</label>
+            <span class="setting-desc" id="setting-pagespeed-key-desc">Optional — get one free at console.cloud.google.com</span>
+          </div>
+        </div>
+        <input type="password" autocomplete="off" spellcheck="false" id="setting-pagespeed-key" aria-describedby="setting-pagespeed-key-desc" class="api-key-input" placeholder="AIza... (optional)">
+
+        <button type="button" id="save-settings" class="save-settings-btn">Save Settings</button>
+
+        <!-- MCP setup -->
+        <section class="mcp-setup" aria-labelledby="mcp-setup-title">
+          <h3 class="section-title" id="mcp-setup-title">Connect an AI agent (MCP)</h3>
+          <p class="mcp-setup-intro">Run the free Connascent MCP server on your computer and your AI agent can read every page you analyze here. Needs Node.js 18 or later. Nothing leaves your machine: the server listens on 127.0.0.1:27608 only.</p>
+
+          <div id="mcp-setup-status" class="mcp-setup-status" role="status" aria-live="polite">
+            <span class="mcp-setup-dot" aria-hidden="true"></span>
+            <span id="mcp-setup-status-text" class="mcp-setup-status-text">Checking for the MCP server...</span>
+            <button type="button" id="mcp-setup-recheck" class="mcp-setup-recheck">Check again</button>
+          </div>
+
+          <div class="mcp-setup-tabs" role="tablist" aria-label="AI agent">
+            <button type="button" class="mcp-setup-tab active" id="mcp-tab-claude-code" role="tab" aria-selected="true" aria-controls="mcp-setup-panel" data-client="claude-code">Claude Code</button>
+            <button type="button" class="mcp-setup-tab" id="mcp-tab-cursor" role="tab" aria-selected="false" aria-controls="mcp-setup-panel" tabindex="-1" data-client="cursor">Cursor</button>
+            <button type="button" class="mcp-setup-tab" id="mcp-tab-windsurf" role="tab" aria-selected="false" aria-controls="mcp-setup-panel" tabindex="-1" data-client="windsurf">Windsurf</button>
+            <button type="button" class="mcp-setup-tab" id="mcp-tab-vscode" role="tab" aria-selected="false" aria-controls="mcp-setup-panel" tabindex="-1" data-client="vscode">VS Code</button>
+            <button type="button" class="mcp-setup-tab" id="mcp-tab-other" role="tab" aria-selected="false" aria-controls="mcp-setup-panel" tabindex="-1" data-client="other">Other</button>
+          </div>
+
+          <div id="mcp-setup-panel" role="tabpanel" aria-labelledby="mcp-tab-claude-code">
+            <p id="mcp-setup-where" class="mcp-setup-where"></p>
+            <div class="mcp-setup-code-wrap">
+              <pre class="mcp-setup-code" tabindex="0" aria-label="Command or configuration to copy"><code id="mcp-setup-code"></code></pre>
+              <button type="button" id="mcp-setup-copy" class="mcp-setup-copy">Copy</button>
+            </div>
+            <p id="mcp-setup-after" class="mcp-setup-after"></p>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <!-- Analysis Progress Bar -->
+    <div id="analysis-progress" class="analysis-progress hidden">
+      <progress class="progress-track" id="progress-track" aria-labelledby="progress-label" max="100" value="0"></progress>
+      <div class="progress-label" id="progress-label" role="status">Analyzing...</div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Analysis sections">
+      <button type="button" class="tab active" data-tab="overview" id="tab-overview" role="tab" aria-selected="true" aria-controls="overview">Overview</button>
+      <button type="button" class="tab" data-tab="headings" id="tab-headings" role="tab" aria-selected="false" aria-controls="headings">Headings</button>
+      <button type="button" class="tab" data-tab="links" id="tab-links" role="tab" aria-selected="false" aria-controls="links">Links</button>
+      <button type="button" class="tab" data-tab="images" id="tab-images" role="tab" aria-selected="false" aria-controls="images">Images</button>
+      <button type="button" class="tab" data-tab="schema" id="tab-schema" role="tab" aria-selected="false" aria-controls="schema">Schema</button>
+      <button type="button" class="tab" data-tab="social" id="tab-social" role="tab" aria-selected="false" aria-controls="social">Social</button>
+      <button type="button" class="tab" data-tab="advanced" id="tab-advanced" role="tab" aria-selected="false" aria-controls="advanced">Advanced</button>
+    </nav>
+
+    <main>
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active" role="tabpanel" tabindex="0" aria-labelledby="tab-overview">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Headings Tab -->
+      <div id="headings" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-headings">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Links Tab -->
+      <div id="links" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-links">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Images Tab -->
+      <div id="images" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-images">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Schema Tab -->
+      <div id="schema" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-schema">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Social Tab -->
+      <div id="social" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-social">
+        <div class="loading-state">Click "Analyze Page" to start</div>
+      </div>
+
+      <!-- Advanced Tab -->
+      <div id="advanced" class="tab-content" role="tabpanel" tabindex="0" aria-labelledby="tab-advanced">
+        <h3 class="section-title">SEO Tools</h3>
+        <div class="tools-grid" id="seo-tools">
+          <a class="tool-link" id="tool-archive" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="archive"></span>
+            <span>Archive.org</span>
+          </a>
+          <a class="tool-link" id="tool-pagespeed" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="speed"></span>
+            <span>PageSpeed</span>
+          </a>
+          <a class="tool-link" id="tool-richresults" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="richresults"></span>
+            <span>Rich Results</span>
+          </a>
+          <a class="tool-link" id="tool-securityheaders" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="security"></span>
+            <span>Security Headers</span>
+          </a>
+          <a class="tool-link" id="tool-w3validator" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="validator"></span>
+            <span>W3C Validator</span>
+          </a>
+          <a class="tool-link" id="tool-dnschecker" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="dns"></span>
+            <span>DNS Checker</span>
+          </a>
+          <a class="tool-link" id="tool-whois" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="whois"></span>
+            <span>Whois</span>
+          </a>
+        </div>
+
+        <h3 class="section-title">Search Tools</h3>
+        <div class="tools-grid" id="search-tools">
+          <a class="tool-link" id="tool-google-site" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="search"></span>
+            <span>site: Search</span>
+          </a>
+          <a class="tool-link" id="tool-bing" href="#" target="_blank" rel="noopener noreferrer">
+            <span data-icon="bing"></span>
+            <span>Bing Index</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Developed by <a href="https://connascent.com" target="_blank" rel="noopener noreferrer">Connascent Team</a> · v1.3.0</p>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
