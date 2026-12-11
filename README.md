@@ -9,6 +9,7 @@ social tags, Lighthouse scores and Core Web Vitals.
 You can also connect it to an AI coding assistant such as Claude Code. Analyze a page in
 Chrome, then ask the assistant about it in plain English.
 
+- **Chrome Web Store:** [Add to Chrome](https://chromewebstore.google.com/detail/connascent-seo-extension/dolbpmnklnjhnafpgkcalojgiiodchdp)
 - **Product page:** <https://products.connascent.com/browser-extensions/connascent-seo>
 - **Video:** [Free SEO Chrome Extension: What Google Sees on Your Page](https://www.youtube.com/watch?v=aeiVddgjDWE)
 - **Website:** [connascent.com](https://connascent.com/)
@@ -41,8 +42,9 @@ Chrome, then ask the assistant about it in plain English.
 
 ### Chrome Web Store
 
-Coming soon. Until the listing is live, install it unpacked from this repository (below). Product page:
-[products.connascent.com/browser-extensions/connascent-seo](https://products.connascent.com/browser-extensions/connascent-seo).
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/connascent-seo-extension/dolbpmnklnjhnafpgkcalojgiiodchdp).
+Extension ID: `dolbpmnklnjhnafpgkcalojgiiodchdp`. Builds with a different ID are unofficial, such as forks or
+unpacked copies.
 
 ### Load unpacked (developer install)
 
