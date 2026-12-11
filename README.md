@@ -360,8 +360,8 @@ MCP clients, each with a **Copy** button. See [AI Integration](#ai-integration-m
 
 **PageSpeed API key:** The extension calls the Google PageSpeed Insights API to get
 Lighthouse scores and Core Web Vitals data. This works without an API key (free tier), but
-Google rate-limits anonymous requests. If you analyze many pages, get a free API key from
-the [Google Cloud Console](https://console.cloud.google.com/) to avoid rate limiting.
+Google rate-limits anonymous requests. If you analyze many pages, add a free API key. The
+[step-by-step guide](https://products.connascent.com/browser-extensions/connascent-seo#pagespeed-api-key) takes about two minutes; **How to get a free key** in Settings opens it.
 
 **Privacy:** No analysis data is stored by the extension on any external server. Results stay
 in your browser's local storage. Every analysis sends the page URL to Google's PageSpeed

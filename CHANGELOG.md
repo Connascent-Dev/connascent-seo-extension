@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (11/12/2026)
+
+- Settings: **How to get a free key** next to the PageSpeed API key opens a step-by-step guide on the
+  product page (https://products.connascent.com/browser-extensions/connascent-seo#pagespeed-api-key).
+- README links the Chrome Web Store listing.
+
 ## 1.3.0 (10/12/2026)
 
 Open source (MIT), Modern Web checks, an in-browser code scan, an installable MCP server (1.4.0) and an

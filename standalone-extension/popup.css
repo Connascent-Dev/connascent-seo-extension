@@ -1750,6 +1750,13 @@ footer a:hover {
   color: var(--text-secondary);
 }
 
+.setting-desc a {
+  color: var(--brand-blue-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Toggle Switch */
 .toggle {
   position: relative;
